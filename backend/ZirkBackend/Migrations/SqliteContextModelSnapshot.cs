@@ -50,6 +50,41 @@ namespace ZirkBackend.Migrations
                     b.ToTable("Projects");
                 });
 
+            modelBuilder.Entity("ZirkBackend.Database.ScoreContext", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FileExtension")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("GameName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsManuallyVerified")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("LeaderboardKey")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Scores");
+                });
+
             modelBuilder.Entity("ZirkBackend.Database.UserContext", b =>
                 {
                     b.Property<int>("Id")

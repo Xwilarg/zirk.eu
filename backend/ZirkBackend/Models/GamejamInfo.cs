@@ -30,6 +30,14 @@ public class GameJamItem
     public string? GifPosOverrides { set; get; }
     public required string[] Team { set; get; }
     public required string Ai { set; get; }
+    public GamejamLeaderboard[]? Leaderboard { set; get; }
+}
+
+public class GamejamLeaderboard
+{
+    public required string Key { set; get; }
+    public required string Type { set; get; }
+    public required string Description { set; get; }
 }
 
 public class GamejamSketch

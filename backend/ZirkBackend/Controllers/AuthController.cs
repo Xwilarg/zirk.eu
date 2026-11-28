@@ -47,7 +47,7 @@ public class AuthController(JsonSerializerOptions opts, SqliteContext ctx, FileS
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(PathHelper.GetCredentials(opts).SecurityKey));
         var jwt = new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(
             claims: [
-                new Claim(ClaimTypes.NameIdentifier, dbId.Id.ToString())
+                new Claim(ClaimTypes.NameIdentifier, dbId.Id.ToString()),
             ],
             expires: DateTime.UtcNow.AddDays(7),
             signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256)));
