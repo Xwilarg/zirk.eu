@@ -27,6 +27,14 @@ jobs:
         host: ${{ secrets.SSH_HOST }}
         username: ${{ secrets.SSH_USER }}
         password: ${{ secrets.SSH_PASSWORD }}
+        source: "gamejam"
+        target: ${{ secrets.DATA_PATH }}
+        strip_components: 0
+    - uses: appleboy/scp-action@v1
+      with:
+        host: ${{ secrets.SSH_HOST }}
+        username: ${{ secrets.SSH_USER }}
+        password: ${{ secrets.SSH_PASSWORD }}
         source: "backend/*"
         target: ${{ secrets.BACKEND_PATH }}
         strip_components: 1
