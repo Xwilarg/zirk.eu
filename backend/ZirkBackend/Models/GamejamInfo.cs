@@ -12,6 +12,7 @@ public class GameJamItem
     public string? Subtitle { set; get; }
     public required float Duration { set; get; }
     public required string Engine { set; get; }
+    public required string Version { set; get; }
     public string? Format { set; get; }
     public bool Nsfw { set; get; }
     public required string[] Theme { set; get; }
