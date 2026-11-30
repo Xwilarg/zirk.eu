@@ -26,7 +26,9 @@ public class FileService(JsonSerializerOptions options, Random random)
         ]
     };
     private readonly IReadOnlyDictionary<string, GoalCategoryItem> _goals = JsonSerializer.Deserialize<IReadOnlyDictionary<string, GoalCategoryItem>>(File.ReadAllText($"{Path}json/goal.json"), options)!;
-    private readonly IEnumerable<ArchipelagoItem> _archipelagos = JsonSerializer.Deserialize<IEnumerable<ArchipelagoItem>>(File.ReadAllText($"{Path}json/archipelago.json"), options)!;
+    private readonly IEnumerable<ArchipelagoItem> _archipelagos =
+        JsonSerializer.Deserialize<IEnumerable<ArchipelagoItem>>(File.ReadAllText($"{Path}json/archipelago.json"), options)!
+            .Where(x => x.With.All(x => x.State == "completed"));
 
     private static string Path
         => Debugger.IsAttached ? "../../data/" : "/data/";
