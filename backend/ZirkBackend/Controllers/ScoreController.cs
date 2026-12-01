@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SixLabors.ImageSharp;
 using System.Security.Claims;
 using ZirkBackend.Database;
 using ZirkBackend.Helpers;
@@ -10,29 +9,9 @@ namespace ZirkBackend.Controllers;
 
 [ApiController]
 [Route("/api/score")]
+[RequestSizeLimit(2 * 1024 * 1024)]
 public class ScoreController(SqliteContext ctx, FileService fileService) : ControllerBase
 {
-    internal static bool IsImageValid(IFormFile file, out MemoryStream ms)
-    {
-        ms = new MemoryStream();
-        file.CopyTo(ms);
-        ms.Position = 0;
-
-        try
-        {
-            Image.Identify(ms);
-            return true;
-        }
-        catch (InvalidImageContentException)
-        {
-            return false;
-        }
-        catch (UnknownImageFormatException)
-        {
-            return false;
-        }
-    }
-
     [Authorize]
     [HttpPost("submit/{gameName}/{key}/{score}")]
     public ActionResult SubmitScore([FromForm] IFormFile? proof, string gameName, string key, int score)
@@ -72,22 +51,14 @@ public class ScoreController(SqliteContext ctx, FileService fileService) : Contr
 
         if (proof != null)
         {
-            MemoryStream? ms = null;
-            try
-            {
-                if (!IsImageValid(proof, out ms))
-                {
-                    return StatusCode(StatusCodes.Status400BadRequest, "The provided file isn't a valid image");
-                }
-                if (!Directory.Exists(path)) Directory.CreateDirectory(path);
+            using MemoryStream? ms = new MemoryStream();
+            proof.CopyTo(ms);
+            ms.Position = 0;
 
-                extension = Path.GetExtension(proof.FileName);
-                System.IO.File.WriteAllBytes($"{path}/{claim}-{now:yyyyMMddHHmmss}{extension}", ms.ToArray());
-            }
-            finally
-            {
-                ms?.Dispose();
-            }
+            if (!Directory.Exists(path)) Directory.CreateDirectory(path);
+
+            extension = Path.GetExtension(proof.FileName);
+            System.IO.File.WriteAllBytes($"{path}/{claim}-{now:yyyyMMddHHmmss}{extension}", ms.ToArray());
         }
 
         var oldCreated = existing?.CreatedAt;
