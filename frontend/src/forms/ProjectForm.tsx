@@ -7,6 +7,10 @@ import { useEffect, useState } from "react";
 import { useApi } from "../api/useApi";
 import { isNsfwNumber } from "../utils";
 
+function sortByDate(a: ProjectItem, b: ProjectItem) {
+    return Date.parse(b.metadata.end) - Date.parse(a.metadata.end);
+}
+
 export default function ProjectForm() {
     const api = useApi();
     const nsfwNb = isNsfwNumber();
@@ -38,7 +42,7 @@ export default function ProjectForm() {
                 <div className="is-flex flex-center-hor">
                     <div className="margin"></div>
                     {
-                        oldProjects.map((x: ProjectItem) => <ProjectBox key={x.name} item={x} setPreview={setPreview} folder="projects-old" commits={x.name in commits ? commits[x.name] : null} />)
+                        oldProjects.sort(sortByDate).map((x: ProjectItem) => <ProjectBox key={x.name} item={x} setPreview={setPreview} folder="projects-old" commits={x.name in commits ? commits[x.name] : null} />)
                     }
                 </div>
                 : <div className="is-flex flex-center-hor"><div className="margin"></div><button onClick={() => {

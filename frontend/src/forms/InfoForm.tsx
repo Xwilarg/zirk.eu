@@ -64,6 +64,20 @@ export default function InfoForm() {
             Don't hesitate to visit around more to learn more about me :)
         </>
     }
+    else if (aboutMeTab === 2) {
+        aboutMe = <>
+            I feel like AI is an interesting topic to speak about, since it's obviously one of the most controversial thing in video game development<br/>
+            <br/>
+            For art, music and everything that are artistic related I am overall quite against it, I see it kind of like taking the "art" out of it, and well if you remove "art" from "art" there is not much left<br/>
+            <br/>
+            For programming it's a bit more complex, since making a program is also a lot about "making algorithm" and copying code from internet / using external libraries was already quite popular<br/>
+            For that I see it more as a "is what matter the code itself or the final product", I tried using AI first more as a Google alternative / debugger helper and concluced that I either:<br/>
+            - Find it quite uninteresting for things such as jams, where even if it sucks being stuck on a bug, it's at the end kind of satisfyinig to make everything yourself<br/>
+            - Find it a bit more interesting on programs where I tend to use it more heavily as I am often more interested in delivering a concept<br/>
+            <br/>
+            I think that at the end what matters is transparency, and try to annotate on gamejams / projects how I use it :)
+        </>
+    }
 
     const replays = [
         "/data/img/steam/2025.png",
@@ -147,6 +161,7 @@ export default function InfoForm() {
             <GenericBox name="More about me" nsfw={false} custom={aboutMe} buttons={[
                 { type: "Custom", action: () => { setAboutMeTab(0) }, color: aboutMeTab === 0 ? "Primary" : "Default", label: "History", labelType: "Text" },
                 { type: "Custom", action: () => { setAboutMeTab(1) }, color: aboutMeTab === 1 ? "Primary" : "Default", label: "Today", labelType: "Text" },
+                { type: "Custom", action: () => { setAboutMeTab(2) }, color: aboutMeTab === 2 ? "Primary" : "Default", label: "AI", labelType: "Text" },
             ]} />
         </div>
         {
