@@ -99,7 +99,7 @@ export default function GameJamBox({ item, loadGame }: GameJamItemFormProps)
     if (showInfo) {
         let score = getOverallScore(item);
         
-        return <GenericBox name={item.fullName} nsfw={item.nsfw}
+        return <GenericBox name={item.fullName} subtitle={item.subtitle ?? undefined} nsfw={item.nsfw}
                 icons={[{
                     icon: "globe",
                     label: item.location.split(',').at(-1) ?? "",

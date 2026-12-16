@@ -75,7 +75,7 @@ export default function OCBox({ item, setPreview, artists }: OCItemFormProps)
                 icon: "person",
                 alt: "Species",
                 label: item.metadata.species
-            }, {
+            }/*, {
                 icon: "joystick",
                 alt: "Hobbies",
                 label: item.metadata.hobbies?.join(", ") ?? ""
@@ -83,7 +83,7 @@ export default function OCBox({ item, setPreview, artists }: OCItemFormProps)
                 icon: "calendar_today",
                 alt: "Dates",
                 label: item.metadata.birth === null ? "" : item.metadata.birth + " – " + (item.metadata.death ?? "")
-            }, {
+            }*/, {
                 icon: "visibility",
                 alt: "Oculus power",
                 label: item.metadata.power ?? ""

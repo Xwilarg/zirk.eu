@@ -80,6 +80,7 @@ export default function InfoForm() {
     }
 
     const replays = [
+        "/data/img/steam/2026.png",
         "/data/img/steam/2025.png",
         "/data/img/steam/2024.png",
         "/data/img/steam/2023.png",
