@@ -34,12 +34,12 @@ export default function NewsBox({ item, setPreview }: NewsItemFormProps)
 
     if (item.orientation === "vertical") item.css = item.css ? `${item.css} fit` : "fit";
     if (showInfo) {
-        return <GenericBox name={item.title} imageCssModifiers={item.css} text={item.text.map(x => `<p>${x}</p>`).join('')} nsfw={item.nsfw} 
+        return <GenericBox name={item.title} subtitle={item.subtitle ?? undefined} imageCssModifiers={item.css} text={item.text.map(x => `<p>${x}</p>`).join('')} nsfw={item.nsfw}
                 buttons={buttons}
             ></GenericBox>
     }
 
-    return <GenericBox name={item.title} imageCssModifiers={item.css} image={item.image} nsfw={item.nsfw} onClick={() => { if (showAll) setPreview(item.image) }}
+    return <GenericBox name={item.title} subtitle={item.subtitle ?? undefined} imageCssModifiers={item.css} image={item.image} nsfw={item.nsfw} onClick={() => { if (showAll) setPreview(item.image) }}
             buttons={buttons}
         ></GenericBox>
 };

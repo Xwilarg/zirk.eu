@@ -3,13 +3,59 @@ import GenericBox from "../boxes/GenericBox";
 import NavbarComponent from "../components/NavbarComponent";
 import QuoteComponent from "../components/QuoteComponent";
 import LifelineComponent from "../components/LifelineComponent";
-import { isNsfw } from "../utils";
+import { isNsfw, randInt } from "../utils";
 import ImageGroupModalForm, { type ImageGroupModalInfo } from "../components/modal/ImageGroupModalForm";
 import type { ArchipelagoItem } from "../models/api/Archipelago";
 import { useApi } from "../api/useApi";
 import type { FriendItem } from "../models/api/Friend";
 
 export default function InfoForm() {
+    const replays = [
+        "/data/img/steam/2026.png",
+        "/data/img/steam/2025.png",
+        "/data/img/steam/2024.png",
+        "/data/img/steam/2023.png",
+        "/data/img/steam/2022.png"
+    ];
+    const websites = [
+        '/data/img/website/v1.png',
+        '/data/img/website/v2.png',
+        '/data/img/website/v3.png',
+        '/data/img/website/v4.png',
+        '/data/img/website/v5.png',
+        '/data/img/website/v6.png',
+        '/data/img/website/v7.png',
+        '/data/img/website/v8.png',
+        '/data/img/website/v9.png',
+    ];
+    const music = [
+        "LXjoIE8T-OE", // ディープブルー / キネマ106
+        "rgRbVu4o1_U", // BUTCHER VANITY (cover) / nemu*
+        "BWgq3eGu93k", // Française des jeux / Les Fatals Picards
+        "c5_0NPftdlY", // ㋰責任集合体 / マサラダ w/ 重音テトSV
+        "L8buU1XmFjc", // Maître du Donjon / Pen of Chaos Et Le Naheulband
+        "GuvIJHXuJrI", // Rule #34 / Fish in a Birdcage
+        "xl-TuKghSuA", // 悪くないもん / MILGRAM w/ ムウ
+        "ZGGwnnz0f-I", // 吹雪 / 西沢幸奏
+        "BLzxuIfD9rU", // Transcendental Cha Cha Cha / Tom Cardy
+        "cuyMAneJqms", // Alexander Hamilton / Hamilton
+        "XaVPr6HVrbI", // ココロオドル / nobodyknows+
+        "CHriwzZvgkg", // Easy / Hazbin Hotel
+        "2NR0QZznEJM", // ヒューマノイドレギオン / 森羅万象
+        "zbUgoqu-tb4", // BlackBoxWarrior - OKULTRA / Will Wood
+        "09MwEt-zr0k", // Maサバイバル (cover) / Daphnis
+        "mI8KKipWEp4", // LAB=01 / 超学生 × x0o0x_
+        "SvR4W0K4W_E", // Los! Lo! Los! / 幼女戦記
+    ];
+    const music_exp = [
+        "hWTFG3J1CP8", // Complete History Of The Soviet Union, Arranged To The Melody Of Tetris / Pig With The Face Of A Boy
+        "d61dTuTBcx0", // ようこそ、ふぁんふぁんずんだ / さたぱんP w/ ずんだもん・初音ミク・可不 SV
+        "vc-kThNPVnc", // 稲荷神社 / MOGURA
+        "o0u4M6vppCI", // Shia LaBeouf / Rob Cantor
+        "jtMq-Vra7dY", // ラミィのうた / IOSYS
+        "66_RN40Oh_g", // Les frites bordel (Improvisation culinaire) / Thomas Dutronc
+    ];
+    
     const api = useApi();
 
     const [preview, setPreview] = useState<ImageGroupModalInfo | null>(null);
@@ -18,6 +64,9 @@ export default function InfoForm() {
 
     const [archipelagos, setArchipelagos] = useState<ArchipelagoItem[]>([]);
     const [friends, setFriends] = useState<FriendItem[]>([]);
+
+    const [musicIndex, setMusicIndex] = useState(randInt(music.length));
+    const [targetExp, setTargetExp] = useState(false);
 
     const lifelineRef = useRef(null);
 
@@ -78,25 +127,6 @@ export default function InfoForm() {
             I think that at the end what matters is transparency, and try to annotate on gamejams / projects how I use it :)
         </>
     }
-
-    const replays = [
-        "/data/img/steam/2026.png",
-        "/data/img/steam/2025.png",
-        "/data/img/steam/2024.png",
-        "/data/img/steam/2023.png",
-        "/data/img/steam/2022.png"
-    ];
-    const websites = [
-        '/data/img/website/v1.png',
-        '/data/img/website/v2.png',
-        '/data/img/website/v3.png',
-        '/data/img/website/v4.png',
-        '/data/img/website/v5.png',
-        '/data/img/website/v6.png',
-        '/data/img/website/v7.png',
-        '/data/img/website/v8.png',
-        '/data/img/website/v9.png',
-    ]
 
     return <>
         <QuoteComponent />
@@ -164,6 +194,45 @@ export default function InfoForm() {
                 { type: "Custom", action: () => { setAboutMeTab(1) }, color: aboutMeTab === 1 ? "Primary" : "Default", label: "Today", labelType: "Text" },
                 { type: "Custom", action: () => { setAboutMeTab(2) }, color: aboutMeTab === 2 ? "Primary" : "Default", label: "AI", labelType: "Text" },
             ]} />
+            <GenericBox name="Music" nsfw={false} custom={
+                <iframe
+                    width="100%"
+                    height="95%"
+                    src={`https://www.youtube-nocookie.com/embed/${targetExp ? music_exp[musicIndex] : music[musicIndex]}`}
+                    frameBorder="0"
+                    allow="clipboard-write; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen>
+                </iframe>
+            } buttons={[{
+                type: "Custom",
+                action: () => {
+                    let index;
+                    do
+                    {
+                        index = randInt(music.length);
+                    } while (index === musicIndex);
+                    setTargetExp(false);
+                    setMusicIndex(index);
+                },
+                color: "Default",
+                label: "refresh",
+                labelType: "GoogleIcon"
+            }, {
+                type: "Custom",
+                action: () => {
+                    let index;
+                    do
+                    {
+                        index = randInt(music_exp.length);
+                    } while (index === musicIndex);
+                    setTargetExp(true);
+                    setMusicIndex(index);
+                },
+                color: "Default",
+                label: "labs",
+                labelType: "GoogleIcon"
+            }]} />
         </div>
         {
             preview !== null ?
