@@ -198,7 +198,7 @@ export default function InfoForm() {
                 <iframe
                     width="100%"
                     height="95%"
-                    src={`https://www.youtube-nocookie.com/embed/${targetExp ? music_exp[musicIndex] : music[musicIndex]}`}
+                    src={`https://www.youtube-nocookie.com/embed/${targetExp ? music_exp[musicIndex] : music[musicIndex]}?rel=0`}
                     frameBorder="0"
                     allow="clipboard-write; picture-in-picture; web-share"
                     referrerPolicy="strict-origin-when-cross-origin"
