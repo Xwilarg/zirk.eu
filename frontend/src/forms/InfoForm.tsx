@@ -45,7 +45,9 @@ export default function InfoForm() {
         "zbUgoqu-tb4", // BlackBoxWarrior - OKULTRA / Will Wood
         "09MwEt-zr0k", // Maサバイバル (cover) / Daphnis
         "mI8KKipWEp4", // LAB=01 / 超学生 × x0o0x_
-        "SvR4W0K4W_E", // Los! Lo! Los! / 幼女戦記
+        "SvR4W0K4W_E", // Los! Los! Los! / 幼女戦記
+        "kAthQG1aKho", // Don't Lose Ur Head / SIX
+        "bvWRMAU6V-c", // We Don't Talk About Bruno / Encanto
     ];
     const music_exp = [
         "hWTFG3J1CP8", // Complete History Of The Soviet Union, Arranged To The Melody Of Tetris / Pig With The Face Of A Boy
