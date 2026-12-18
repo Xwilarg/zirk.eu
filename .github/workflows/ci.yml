@@ -45,7 +45,7 @@ jobs:
         password: ${{ secrets.SSH_PASSWORD }}
         script: |
           cd  ${{ secrets.BACKEND_PATH }}
-          docker compose build && docker compose up -d && docker image prune -f
+          docker compose build && docker compose up -d --force-recreate && docker image prune -f
 
   frontend:
     environment: production
