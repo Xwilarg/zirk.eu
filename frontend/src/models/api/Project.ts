@@ -7,6 +7,8 @@ export interface ProjectItem
     links: ProjectLinkItem[]
     nsfw: boolean
     metadata: ProjectMetadataItem
+    ai: string
+    github: string
 }
 
 interface ProjectMetadataItem

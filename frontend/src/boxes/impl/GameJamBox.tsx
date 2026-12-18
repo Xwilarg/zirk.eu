@@ -34,7 +34,6 @@ export function getOverallScore(item: GameJamItem): number | null {
 }
 
 export function getCssModifier(item: GameJamItem, previewGif: boolean): string {
-    let pos = "";
     let comp = previewGif ? item.gifPosOverrides : item.imagePosOverrides;
     if (comp === "up") return "top";
     if (comp === "down") return "bottom";
