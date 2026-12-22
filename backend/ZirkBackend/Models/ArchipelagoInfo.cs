@@ -16,4 +16,8 @@ public class ArchipelagoPersonItem
     public required int Checks { set; get; }
     public required string State { set; get; }
     public required bool Deathlink { set; get; }
+    public string? End { set; get; }
+    public string? Victory { set; get; }
+
+    public string? Capsule { set; get; }
 }

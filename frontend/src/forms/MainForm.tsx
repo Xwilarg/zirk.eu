@@ -65,6 +65,7 @@ export default function MainForm() {
     }, [ showSheep ])
 
     useEffect(() => {
+        api.validateLogin();
         api.getGamejams(nsfwNb).then(x => {
             setGamejams(x);
             setGamejamsBest([...x].sort((a, b) => {

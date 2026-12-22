@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -59,5 +60,12 @@ public class AuthController(JsonSerializerOptions opts, SqliteContext ctx, FileS
             Achievements = dbId.Achievements,
             NsfwLevel = dbId.NsfwLevel
         });
+    }
+
+    [HttpGet("validate")]
+    [Authorize]
+    public async Task<ActionResult> ValidateAuth()
+    {
+        return StatusCode(StatusCodes.Status204NoContent);
     }
 }

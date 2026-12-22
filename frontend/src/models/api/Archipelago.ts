@@ -13,6 +13,9 @@ interface ArchipelagoPersonItem
     checks: number
     state: ArchipelagoState
     deathlink: boolean
+    end: string
+    victory: string
+    capsule: string
 }
 
 type ArchipelagoState = "Pending";

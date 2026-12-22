@@ -15,6 +15,7 @@ public class FileService(JsonSerializerOptions options, Random random)
     private readonly IEnumerable<ProjectItem> _oldProjects = JsonSerializer.Deserialize<IEnumerable<ProjectItem>>(File.ReadAllText($"{Path}json/projects-old.json"), options)!;
     private readonly IReadOnlyDictionary<string, GameItem[]> _games = JsonSerializer.Deserialize<IReadOnlyDictionary<string, GameItem[]>>(File.ReadAllText($"{Path}json/game.json"), options)!;
     private readonly AchievementItem[] _achievements = JsonSerializer.Deserialize<IEnumerable<AchievementItem>>(File.ReadAllText($"{Path}json/achievements.json"), options)!.ToArray();
+    private readonly IDictionary<string, string> _capsules = JsonSerializer.Deserialize<IDictionary<string, string>>(File.ReadAllText($"{Path}json/capsules.json"), options);
     private readonly OCInfo _ocs = new()
     {
         Artists = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText($"{Path}json/ocs/artists.json"), options)!,
@@ -26,9 +27,24 @@ public class FileService(JsonSerializerOptions options, Random random)
         ]
     };
     private readonly IReadOnlyDictionary<string, GoalCategoryItem> _goals = JsonSerializer.Deserialize<IReadOnlyDictionary<string, GoalCategoryItem>>(File.ReadAllText($"{Path}json/goal.json"), options)!;
-    private readonly IEnumerable<ArchipelagoItem> _archipelagos =
-        JsonSerializer.Deserialize<IEnumerable<ArchipelagoItem>>(File.ReadAllText($"{Path}json/archipelago.json"), options)!
-            .Where(x => x.With.All(x => x.State == "completed"));
+    private IEnumerable<ArchipelagoItem>? _archipelagosInternal = null;
+    private IEnumerable<ArchipelagoItem> _archipelagos
+    {
+        get
+        {
+            _archipelagosInternal ??= JsonSerializer.Deserialize<IEnumerable<ArchipelagoItem>>(File.ReadAllText($"{Path}json/archipelago.json"), options)!
+                    .Where(x => x.With.All(x => x.State == "completed"))
+                    .Select(x =>
+                    {
+                        foreach (var player in x.With)
+                        {
+                            player.Capsule = player.Victory != null ? _capsules[player.Game] : null;
+                        }
+                        return x;
+                    });
+            return _archipelagosInternal;
+        }
+    }
 
     private static string Path
         => Debugger.IsAttached ? "../../data/" : "/data/";

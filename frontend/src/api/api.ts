@@ -129,6 +129,15 @@ export class Api {
         localStorage.removeItem("displayName");
     }
 
+    public validateLogin() {
+        if (this.isLoggedIn()) {
+            this.get("/auth/validate")
+            .catch(() => {
+                this.unsetToken();
+            })
+        }
+    }
+
     // Thanks Indra for writing all that good code for Katsis intranet
 
     /**
