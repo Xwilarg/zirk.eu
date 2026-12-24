@@ -532,10 +532,18 @@ a.ignore-half {
 .archipelago-person-item {
     height: 100px;
     width: 150px;
+    position: relative;
 }
 .archipelago-person-item > * {
+    position: relative;
     display: inline-block;
     width: 150px;
+    z-index: 2;
+}
+.archipelago-capsule {
+    position: absolute;
+    z-index: 1;
+    filter: brightness(30%);
 }
 .archipelago-person-item h4 {
     font-size: small;
